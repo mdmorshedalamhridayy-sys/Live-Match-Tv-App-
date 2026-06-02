@@ -13,6 +13,8 @@ data class Channel(
 
 enum class ChannelCategory(val displayName: String) {
     ALL("All"),
+    BANGLADESH("Bangladesh TV"),
+    INTERNATIONAL("International TV"),
     SPORTS("Sports TV"),
     CRICKET("Cricket"),
     FOOTBALL("Football"),
@@ -23,8 +25,89 @@ enum class ChannelCategory(val displayName: String) {
 object ChannelRepository {
     val channels = listOf(
         Channel(
+            id = "t_sports",
+            name = "T Sports BD",
+            category = ChannelCategory.BANGLADESH,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=12&embed=1",
+            iconUrl = "🇧🇩",
+            description = "Bangladesh's first premier 24/7 sports broadcaster, bringing live cricket, BPL, football, and domestic tournaments.",
+            currentShow = "Bangladesh Premier League (BPL) Live"
+        ),
+        Channel(
+            id = "gtv",
+            name = "Gazi TV (GTV)",
+            category = ChannelCategory.BANGLADESH,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=20&embed=1",
+            iconUrl = "🐆",
+            description = "Popular general entertainment and sports channel in Bangladesh, famous for national cricket team matches.",
+            currentShow = "Dhaka Premier Division Cricket League"
+        ),
+        Channel(
+            id = "channel_i",
+            name = "Channel i",
+            category = ChannelCategory.BANGLADESH,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=51&embed=1",
+            iconUrl = "🟩",
+            description = "Leading red-and-green themed pioneer station of Bangladesh broadcasting dramas, documentaries, and agricultural talk shows.",
+            currentShow = "Hridoye Mati O Manush"
+        ),
+        Channel(
+            id = "somoy_tv",
+            name = "Somoy TV",
+            category = ChannelCategory.BANGLADESH,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=16&embed=1",
+            iconUrl = "⏰",
+            description = "24-hour leading news channel in Bangladesh delivering non-stop authentic updates, talk shows, and analytical briefings.",
+            currentShow = "Somoy Sangbad Live Hour"
+        ),
+        Channel(
+            id = "btv_national",
+            name = "BTV National",
+            category = ChannelCategory.BANGLADESH,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=54&embed=1",
+            iconUrl = "🏛️",
+            description = "State-owned national public channel of Bangladesh providing local cultural drama, news bulletins, and development highlights.",
+            currentShow = "National Sangsod Session Review"
+        ),
+        Channel(
+            id = "cnn_int",
+            name = "CNN International",
+            category = ChannelCategory.INTERNATIONAL,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=40&embed=1",
+            iconUrl = "🟥",
+            description = "The premier global news source providing reliable 24-hour breaking news, world-wide investigative journalism, and analysis.",
+            currentShow = "CNN Newsroom Live"
+        ),
+        Channel(
+            id = "al_jazeera",
+            name = "Al Jazeera English",
+            category = ChannelCategory.INTERNATIONAL,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=42&embed=1",
+            iconUrl = "🕌",
+            description = "Global independent television network headquartered in Doha, Qatar, covering critical stories and perspective from the Global South.",
+            currentShow = "The Listening Post Tonight"
+        ),
+        Channel(
+            id = "bbc_world_news",
+            name = "BBC World News",
+            category = ChannelCategory.INTERNATIONAL,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=51&embed=1",
+            iconUrl = "🇬🇧",
+            description = "British Broadcasting Corporation's flagship international informational service, bringing global news and award-winning features.",
+            currentShow = "BBC Global News Hourly"
+        ),
+        Channel(
+            id = "sky_news_int",
+            name = "Sky News International",
+            category = ChannelCategory.INTERNATIONAL,
+            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=12&embed=1",
+            iconUrl = "🌌",
+            description = "First 24-hour satellite news channel from UK giving independent updates on European and worldwide politics, tech and climate.",
+            currentShow = "Sky News Press Preview"
+        ),
+        Channel(
             id = "tnt_sports",
-            name = "TNT Sports",
+            name = "TNT Sports US",
             category = ChannelCategory.SPORTS,
             streamUrl = "https://streamcrichd.com/update/fetch.php?hd=1&embed=1",
             iconUrl = "🏆",
@@ -33,7 +116,7 @@ object ChannelRepository {
         ),
         Channel(
             id = "sky_sports",
-            name = "SKY SPORTS",
+            name = "SKY SPORTS HD",
             category = ChannelCategory.SPORTS,
             streamUrl = "https://streamcrichd.com/update/fetch.php?hd=12&embed=1",
             iconUrl = "⭐",
@@ -57,15 +140,6 @@ object ChannelRepository {
             iconUrl = "🦊",
             description = "Premium American sports including MLB, NFL, college football tournaments, and MLS.",
             currentShow = "Major League Baseball Live"
-        ),
-        Channel(
-            id = "fox_sports_2",
-            name = "FOX SPORTS 2",
-            category = ChannelCategory.SPORTS,
-            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=32&embed=1",
-            iconUrl = "🏁",
-            description = "Extreme motor sports, MMA qualifiers, soccer cups, and specialized international leagues.",
-            currentShow = "NASCAR Cup Series Qualifying"
         ),
         Channel(
             id = "sky_sports_cricket",
@@ -95,15 +169,6 @@ object ChannelRepository {
             currentShow = "IPL Live Broadcast"
         ),
         Channel(
-            id = "ptv_sports",
-            name = "PTV Sports",
-            category = ChannelCategory.CRICKET,
-            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=16&embed=1",
-            iconUrl = "🟢",
-            description = "State-owned Pakistan sports stream highlighting international hockey, cricket, and soccer teams.",
-            currentShow = "Pakistan National Super League"
-        ),
-        Channel(
             id = "sony_sports_ten1",
             name = "Sony Sports Ten 1",
             category = ChannelCategory.SPORTS,
@@ -120,51 +185,6 @@ object ChannelRepository {
             iconUrl = "🌍",
             description = "Global coverage of Ligue 1, Copa Libertadores, international friendlies, and motorsports.",
             currentShow = "French Ligue 1 Matchday"
-        ),
-        Channel(
-            id = "espn_us",
-            name = "ESPN US",
-            category = ChannelCategory.FOOTBALL,
-            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=40&embed=1",
-            iconUrl = "🏈",
-            description = "The sports world leader: MLS soccer, NBA analysis, College football, and daily talk shows.",
-            currentShow = "SportsCenter Live Morning"
-        ),
-        Channel(
-            id = "astro_supersport_1",
-            name = "Astro SuperSport 1",
-            category = ChannelCategory.FOOTBALL,
-            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=45&embed=1",
-            iconUrl = "💫",
-            description = "Astro's flagship Asian channel broadcasting Premier League matches, BWF badminton, and PGA golf.",
-            currentShow = "Premier League: Tottenham vs Liverpool"
-        ),
-        Channel(
-            id = "premier_sports",
-            name = "Premier Sports",
-            category = ChannelCategory.FOOTBALL,
-            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=56&embed=1",
-            iconUrl = "🥇",
-            description = "Featuring Elite Ice Hockey League Rugby, Scottish Cup Soccer, and European cup highlights.",
-            currentShow = "Scottish Premiership Live"
-        ),
-        Channel(
-            id = "bbc_tv",
-            name = "BBC TV",
-            category = ChannelCategory.GENERAL,
-            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=51&embed=1",
-            iconUrl = "🇬🇧",
-            description = "British national television capturing world-class documentaries, news, talk, and live sporting specials.",
-            currentShow = "BBC Match of the Day Special"
-        ),
-        Channel(
-            id = "itv4",
-            name = "ITV4",
-            category = ChannelCategory.GENERAL,
-            streamUrl = "https://streamcrichd.com/update/fetch.php?hd=54&embed=1",
-            iconUrl = "📺",
-            description = "British public television emphasizing prime motor sports, cycling tours, and comedy serials.",
-            currentShow = "Darts Tournament Highlights"
         )
     )
 }

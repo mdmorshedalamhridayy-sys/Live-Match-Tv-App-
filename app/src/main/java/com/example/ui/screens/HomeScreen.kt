@@ -80,6 +80,7 @@ import com.example.ui.components.StartIoBannerAd
 @Composable
 fun HomeScreen(
     onChannelClick: (Channel) -> Unit,
+    onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -92,6 +93,7 @@ fun HomeScreen(
 
     var searchQuery by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf(ChannelCategory.ALL) }
+    var showLogoutDialog by remember { mutableStateOf(false) }
 
     // Filtered elements
     val filteredChannels = remember(searchQuery, selectedCategory, favoriteIds) {
@@ -209,11 +211,12 @@ fun HomeScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
                             .alphaLight()
+                            .clickable { showLogoutDialog = true }
                             .padding(8.dp)
                     ) {
                         Icon(imageVector = Icons.Default.Person, contentDescription = "Me", tint = Color.White, modifier = Modifier.size(24.dp))
                         Spacer(modifier = Modifier.height(3.dp))
-                        Text("Me", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Medium)
+                        Text("Logout", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Medium)
                     }
                 }
 
@@ -302,6 +305,7 @@ fun HomeScreen(
                                     )
                                 )
                             )
+                            .clickable { showLogoutDialog = true }
                     ) {
                         Box(
                             modifier = Modifier
@@ -472,6 +476,52 @@ fun HomeScreen(
                 }
             }
         }
+    }
+
+    if (showLogoutDialog) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showLogoutDialog = false },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        showLogoutDialog = false
+                        onLogout()
+                    },
+                    colors = androidx.compose.material3.ButtonDefaults.textButtonColors(
+                        contentColor = Color(0xFFFF3B30)
+                    )
+                ) {
+                    Text("SIGN OUT", fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = { showLogoutDialog = false },
+                    colors = androidx.compose.material3.ButtonDefaults.textButtonColors(
+                        contentColor = Color.White.copy(alpha = 0.6f)
+                    )
+                ) {
+                    Text("CANCEL")
+                }
+            },
+            title = {
+                Text(
+                    text = "Sign Out",
+                    color = Color.White,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = (-0.5).sp
+                )
+            },
+            text = {
+                Text(
+                    text = "Are you sure you want to log out of GOLIVE TV?",
+                    color = Color.White.copy(alpha = 0.7f),
+                    fontSize = 14.sp
+                )
+            },
+            containerColor = Color(0xFF161618),
+            shape = RoundedCornerShape(24.dp)
+        )
     }
 }
 
