@@ -1,0 +1,6 @@
+{
+  "name": "Live Match TV",
+  "description": "Premium live TV streaming client for sports, cricket, football, and international news, optimized with professional layout and ad content integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
